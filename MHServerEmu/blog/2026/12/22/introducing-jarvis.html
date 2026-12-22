@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Introducing JARVIS | MHServerEmu</title>
+<meta name="generator" content="Jekyll v4.3.3" />
+<meta property="og:title" content="Introducing JARVIS" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A volunteer-driven research project aimed at reverse engineering the server technology developed by Gazillion Entertainment." />
+<meta property="og:description" content="A volunteer-driven research project aimed at reverse engineering the server technology developed by Gazillion Entertainment." />
+<link rel="canonical" href="https://crypto137.github.io/MHServerEmu/blog/2026/12/22/introducing-jarvis.html" />
+<meta property="og:url" content="https://crypto137.github.io/MHServerEmu/blog/2026/12/22/introducing-jarvis.html" />
+<meta property="og:site_name" content="MHServerEmu" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-22T14:00:00+03:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Introducing JARVIS" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-22T14:00:00+03:00","datePublished":"2026-12-22T14:00:00+03:00","description":"A volunteer-driven research project aimed at reverse engineering the server technology developed by Gazillion Entertainment.","headline":"Introducing JARVIS","mainEntityOfPage":{"@type":"WebPage","@id":"https://crypto137.github.io/MHServerEmu/blog/2026/12/22/introducing-jarvis.html"},"url":"https://crypto137.github.io/MHServerEmu/blog/2026/12/22/introducing-jarvis.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/MHServerEmu/assets/main.css">
+  <link rel="icon" type="image/x-icon" href="/MHServerEmu/assets/favicon.ico"><link type="application/atom+xml" rel="alternate" href="https://crypto137.github.io/MHServerEmu/feed.xml" title="MHServerEmu" /></head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/MHServerEmu/">MHServerEmu</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/MHServerEmu/about/">About</a><a class="page-link" href="/MHServerEmu/download/">Download</a><a class="page-link" href="https://github.com/Crypto137/MHServerEmu">GitHub Repo</a>
+<a class="page-link" href="https://discord.gg/hjR8Bj52t3">Discord</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Introducing JARVIS</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2026-12-22T14:00:00+03:00" itemprop="datePublished">Dec 22, 2026
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p><img src="/MHServerEmu/assets/blog/news/2026-12/introducing-jarvis/header.jpg" alt="Introducing JARVIS" /></p>
+
+<p>Long time no see! Time for the next Phase in the Marvel Heroes Revival Universe.</p>
+
+<h2 id="mhserveremu-update">MHServerEmu Update</h2>
+
+<p>Before we get into today’s main topic, I want to give a quick update on how things are going with MHServerEmu for those who have a life and are not closely following the discussions on our Discord server.</p>
+
+<p>There has been significant progress in retooling and expanding the server’s codebase to support multiple versions of the game client. In addition to the final released PC build (1.52.0.1700), which has been the focus so far, we now support three more versions of the game:</p>
+
+<ul>
+  <li>
+    <p>The final pre-BUE build (1.48.0.1712).</p>
+  </li>
+  <li>
+    <p>The final test center build (1.53.0.203). Also known as the unreleased Omega Patch, not to be confused with the Omega rebrand that happened earlier.</p>
+  </li>
+  <li>
+    <p>The final PlayStation 4 build (1.4.0.26).</p>
+  </li>
+</ul>
+
+<p><em>(Lots of “final” builds with this game.)</em></p>
+
+<p>While these three additional game versions are mostly functional and playable, they all contain various issues caused by mismatch with their respective clients that still need to be resolved. The current priority is polishing the support for the final pre-BUE build, which is probably the most highly requested feature right now. I plan to share more specifics on the development process with these once we get closer to the next stable release, which is going to be version 1.1.0.</p>
+
+<h2 id="the-client-problem">The Client Problem</h2>
+
+<p>The actual topic of today’s post is a different project that I believe will be very important for the game’s long term future.</p>
+
+<p>A recurring theme in the development of MHServerEmu has been how tightly coupled the server and the client sides of Marvel Heroes are. While this has been a blessing for restoring the game exactly as it was before, it has also been a bit of curse for moving the game forward, which is something many people are excited about. A not insignificant number of the game’s architectural decisions appear to had been made with a weekly patch cycle in mind, resulting in various aspects of the game being essentially set in stone without the ability to patch the client. Even something as simple as changing the purchase price of an item sold by a vendor or enabling an existing mission requires client-side changes.</p>
+
+<p>While patching the client data is something that can be done, there is also the new decentralized environment that needs to be taken into account. There is no longer one definitive version of the game hosted by Gazillion, it is now a “multiverse” of servers hosted by different parties, some of which may have different visions of what direction the game should move in. The game client was not designed with this in mind, all it has is a version string embedded into the main executable at build time, and it has no way to report its specific dynamically loaded data set to the server. This results in clients technically being able to connect to incompatible servers. This can cause all sorts of issues, including client crashes, other more subtle bugs, and the server side logs being polluted with false error reports from clients with mismatching data. If a server operator decides to push a new data patch, there is also no clear way to prevent a client from connecting with an outdated version.</p>
+
+<p>There is also the problem of the client being an aging piece of software in general, and there are modern requirements it was never designed to do. A good example of this is how the game’s user interface cannot properly scale for modern 4K resolution displays. In fact, you cannot even pick the 4K resolution option in the game’s video settings, even though the engine technically supports it!</p>
+
+<p>As we go further back in the game’s history, bugs that have been fixed in later versions start reappearing. Did you know that pre-BUE versions of the game released in 2016 have a bug where they crash every time you exit the game, create a 2 GB+ memory dump, and save it to disk? Would be nice if we could backport the fix from BUE!</p>
+
+<h2 id="meet-jarvis">Meet JARVIS</h2>
+
+<p>The solution to all these and other issues is straightforward: we need a framework to patch the client’s code. This is where a new project called JARVIS comes in: the goal is to create a code extension mod that will improve the game’s foundation for community-driven development and fix the game’s various fundamental issues. Something along the lines of the Skyrim Script Extender for those of you familiar with Bethesda game modding.</p>
+
+<p>Rather than patching the main executable directly, it is implemented as a proxy DLL file. JARVIS passes function calls to the real original DLL provided by your operating system and injects its own custom code into the process along the way. In this case <code class="language-plaintext highlighter-rouge">dinput8.dll</code> is picked because it needs only a single exported function to implement, and the game looks for this library on its own. This is a common technique that makes it easy to remove (just delete the DLL file) and reduces false positive detections from various anti-virus and anti-malware software.</p>
+
+<p>A question you may have is “Why is this happening now?”, and the answer is the elephant in the room: the rapid proliferation of LLM-driven programming workflows that has been happening this year. Exposing the client’s internals in a readable way used to be a security concern that outweighed the benefits, but security through obscurity no longer makes sense when all internals are a $20 subscription away from being exposed anyway.</p>
+
+<p>At the time of writing, the <a href="https://github.com/Crypto137/Jarvis">first stable release of JARVIS is available on GitHub</a>, and below I will go into more detail on some of the features it has. All three main PC client builds we currently support server-side (1.48.0.1712, 1.52.0.1700, and 1.53.0.203) are fully compatible.</p>
+
+<h2 id="data-modding">Data Modding</h2>
+
+<p>Tackling the aforementioned game data mismatch issue has been the highest priority. This has been done in two main ways.</p>
+
+<p>As a reminder, the game stores all of its gameplay related data in a custom archive format known as Gazillion Pak, also referred to as “sip files”, because of the <code class="language-plaintext highlighter-rouge">.sip</code> extension they use. The most important data stored in these archives are <code class="language-plaintext highlighter-rouge">.blueprint</code> and <code class="language-plaintext highlighter-rouge">.prototype</code> files, which effectively represent the equivalent of table columns and rows respectively (this is somewhat of an oversimplification of how prototypes work, but the details are not important right now). Here is a comparison with data formats used by other ARPGs for those of you familiar with them:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Game</th>
+      <th>Archive Format</th>
+      <th>Data File Format</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Marvel Heroes</td>
+      <td><code class="language-plaintext highlighter-rouge">.sip</code></td>
+      <td><code class="language-plaintext highlighter-rouge">.blueprint</code>, <code class="language-plaintext highlighter-rouge">.prototype</code></td>
+    </tr>
+    <tr>
+      <td>Diablo II</td>
+      <td><code class="language-plaintext highlighter-rouge">.mpq</code></td>
+      <td><code class="language-plaintext highlighter-rouge">.txt</code>, <code class="language-plaintext highlighter-rouge">.bin</code></td>
+    </tr>
+    <tr>
+      <td>Path of Exile</td>
+      <td><code class="language-plaintext highlighter-rouge">.ggpk</code></td>
+      <td><code class="language-plaintext highlighter-rouge">.dat</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Marvel Heroes uses two game data archives: <code class="language-plaintext highlighter-rouge">mu_cdata.sip</code> and <code class="language-plaintext highlighter-rouge">Calligraphy.sip</code>. <code class="language-plaintext highlighter-rouge">Calligraphy.sip</code>, contains data authored using the Gazillion’s internal Calligraphy tool, and includes <code class="language-plaintext highlighter-rouge">.prototype</code> files we are primarily interested in, while <code class="language-plaintext highlighter-rouge">mu_cdata.sip</code> contains “resource” data exported from other tools, such as environment navigation data that was mostly likely exported from Unreal Engine 3.</p>
+
+<blockquote>
+  <p>Historical Note: Originally there was no <code class="language-plaintext highlighter-rouge">Calligraphy.sip</code> archive, and all data was stored in <code class="language-plaintext highlighter-rouge">mu_cdata.sip</code>. There is still a launch argument called <code class="language-plaintext highlighter-rouge">-nocalligraphypak</code> in later versions of the game that disables the second archive.</p>
+
+  <p>Its name most likely comes from “Marvel Universe Client Data”, dating back to the time when the game was not yet called Marvel Heroes and probably had more rigid separation between client and server data.</p>
+</blockquote>
+
+<p>The simplest way to change data stored in <code class="language-plaintext highlighter-rouge">.sip</code> files is to unpack files from them, make changes, and then pack the files back into a replacement archive. While functional, this introduces two issues. One is that you can only ever have a single game data mod installed at the same time. The other is that updating a mod requires replacing the whole archive or doing complex difference detection and patching logic.</p>
+
+<p>There is a better way. While the game client only ever uses two archives, the Gazillion Pak system itself actually supports an arbitrary number of archives. This is where the first, and perhaps the most important, JARVIS feature comes in: there is now a way to load a third “patch” archive that contains replacements for files stored in the original archives. To make it even more flexible, you can pass the name of the patch archive as a launch argument to the client (e.g. <code class="language-plaintext highlighter-rouge">-patchpak=MyMod.sip</code>), and it will look for file replacements in that specific archive. This way you can have multiple data mods installed for all the different servers you are playing on, and switch between them with different shortcuts or launcher options.</p>
+
+<p>To address the data mismatch issue, the client now includes its JARVIS version and hashes for loaded <code class="language-plaintext highlighter-rouge">.sip</code> files alongside its version string in the login data message sent to the server. Server-side we can now use this extra metadata to decline login requests from clients with mismatched mods. While it will obviously not stop actually malicious users who wield the forbidden art of telling an LLM to make no mistakes, it resolves most of the common issues for regular players.</p>
+
+<p>I should note that this additional validation affects only gameplay-changing mods. Those of you who use asset swap mods that touch only the Unreal side will not be affected by this.</p>
+
+<h2 id="user-interface">User Interface</h2>
+
+<p>Anybody who has played Marvel Heroes for a meaningful amount of time knows of the complicated relationship the game has with its user interface (UI). Pretty much for the game’s entire original run <em>something</em> UI related got borked as another thing got fixed. While I am sure various factors could be cited as reasons, including the game’s rapid development cycle, the tools that were used, or maybe even the very messy nature of UI development in general, the fact of the matter is that we have issues to resolve on this front.</p>
+
+<p>Before we start looking at the specifics, some context is needed. Unreal Engine 3, and Marvel Heroes by extension, uses a legacy UI framework called Scaleform GFx. The key feature of this framework is that it allows developers to author UI elements in Adobe Flash, with ActionScript based scripting, which are then rendered by a game engine with hardware acceleration. A very large number of games use this framework (you can see an incomplete list on <a href="https://www.pcgamingwiki.com/wiki/Scaleform_GFx">PCGamingWiki</a>), but as the world in general moved away from Flash, so did video game developers, and in 2017 the support for Scaleform GFx was discontinued.</p>
+
+<p>What this means for us in practice is that if you want to make changes to the game’s UI, such as fixing bugs or even reskinning it, you need to work with Flash files stored in Unreal’s <code class="language-plaintext highlighter-rouge">.upk</code> archives. Here we run into a problem that is somewhat similar to the one we had with <code class="language-plaintext highlighter-rouge">.sip</code> files: most of the game’s UI files are stored in a single archive (<code class="language-plaintext highlighter-rouge">MarvelHUD_SF.upk</code>), so making any changes requires essentially replacing the whole UI. There is also the additional minor issue of Unreal’s <code class="language-plaintext highlighter-rouge">.upk</code> archives using a rather complex format, making repacking somewhat of a pain.</p>
+
+<p>Thankfully, a better way was found here as well. The version of Scaleform GFx that is integrated into Unreal is actually capable of loading loose files from disk. It uses a special <code class="language-plaintext highlighter-rouge">/ package/</code> prefix for file paths that refer to files stored in <code class="language-plaintext highlighter-rouge">.upk</code> archives, but file paths can be easily rewritten to load files from an arbitrary disk directory. This was implemented in JARVIS, and now we have essentially a very simple version of the UI addon concept that games like World of Warcraft use.</p>
+
+<p>The exact capabilities of this new system are still being discovered, but one example I am personally excited about is that we can now make a UI mod that fixes incorrectly sized item tooltips in version 1.52. This issue is particularly awful for runewords, as you can see here:</p>
+
+<p><a href="/MHServerEmu/assets/blog/news/2026-12/introducing-jarvis/item-tooltip-fix.jpg"><img src="/MHServerEmu/assets/blog/news/2026-12/introducing-jarvis/item-tooltip-fix.jpg" alt="1.52 Item Tooltip Fix" /></a></p>
+
+<p>Loading external Flash files is not the only improvement that has been made to the UI system. As mentioned before, the game has UI issues when rendering in modern high resolutions, such as 4K. While you can force the game to render in 4K by passing <code class="language-plaintext highlighter-rouge">-ResX</code> and <code class="language-plaintext highlighter-rouge">-ResY</code> launch arguments, at its highest scaling option the UI looks like it belongs in the Derek Zoolander Center For Kids Who Can’t Read Good:</p>
+
+<p><a href="/MHServerEmu/assets/blog/news/2026-12/introducing-jarvis/4k-scaling-before.jpg"><img src="/MHServerEmu/assets/blog/news/2026-12/introducing-jarvis/4k-scaling-before.jpg" alt="4K Scaling - Before" /></a></p>
+
+<p>So, how do we go about fixing this? The most general-purpose way to do this that will work across all versions of the game with no build-specific asset changes required is to scale the viewport that Scaleform GFx uses. Effectively, we render the UI in 1080p, and then we stretch it to an arbitrary high resolution. Doing it this way also allows us to completely disable our changes when rendering the game in one of its “intended” resolutions.</p>
+
+<p>The UI framework exposes an option that allows us to do just that, but just naively scaling the viewport results in various side effects. Due to the game’s nature of being effectively “2.5D”, it makes heavy use of projecting 3D world positions to the flat plane of your screen. Some of this logic is directly coupled with the 3D rendering resolution, so introducing a resolution mismatch between the 3D rendered world and the 2D UI viewport breaks various things, including entity tooltips (such as item labels on the ground), offscreen entity indicators, overhead nameplates, and floating damage numbers.</p>
+
+<p>At first I was lazy and wanted to find a different solution that “just works”, but in the end I just did the work by going through all the problematic spots and patching them. Version 1.53 in particular required some extra research, because it appears Gazillion developers were in the early stages of improving UI scaling themselves, and various parts of code related to this received changes. In some cases, such as offscreen entity indicators, it meant that 1.53 did not require a patch at all, while other cases, like overhead nameplates, needed some adjustments.</p>
+
+<p>You can now also just select a high resolution up to 8K in the game’s video options, no launch arguments required.</p>
+
+<p>Here is what the end result looks like:</p>
+
+<p><a href="/MHServerEmu/assets/blog/news/2026-12/introducing-jarvis/4k-scaling-after.jpg"><img src="/MHServerEmu/assets/blog/news/2026-12/introducing-jarvis/4k-scaling-after.jpg" alt="4K Scaling - After" /></a></p>
+
+<p>Huge thanks to <strong>Mekanation</strong> and <strong>Tru</strong> from our Discord server for sharing their discoveries on UI scaling. This would have been a much longer project without their input.</p>
+
+<h2 id="other-features">Other Features</h2>
+
+<p>The initial release of JARVIS includes some other features that are not major enough to warrant their own sections, but are still worth highlighting.</p>
+
+<ul>
+  <li>
+    <p>The fix for the crash on exit issue has been backported to 1.48. No more annoying memory dumps wasting disk space.</p>
+  </li>
+  <li>
+    <p>There is a new custom menu that can be opened by pressing the <code class="language-plaintext highlighter-rouge">F8</code> key. Right now it is used primarily for development purposes, but in the feature we can add more player-facing options to it.</p>
+  </li>
+  <li>
+    <p>You can now connect to a self-hosted game server without a reverse proxy like Apache by providing <code class="language-plaintext highlighter-rouge">-authserver</code>, <code class="language-plaintext highlighter-rouge">-authserverport</code>, and <code class="language-plaintext highlighter-rouge">-authurl</code> launch arguments instead of <code class="language-plaintext highlighter-rouge">-siteconfigurl</code>. This is particularly useful on platforms like the Steam Deck where it is more convenient to keep things self-contained.</p>
+  </li>
+  <li>
+    <p>Verification for protected <code class="language-plaintext highlighter-rouge">.upk</code> archives has been disabled, which allows making changes to archives like <code class="language-plaintext highlighter-rouge">MarvelGame.upk</code> and <code class="language-plaintext highlighter-rouge">Startup.upk</code> without patching the main executable.</p>
+  </li>
+</ul>
+
+<p>This first release is just scratching the surface of what is possible with client-side code modding. I cannot wait to see what exciting ways to <del>break</del> improve the game the community will figure out with just these capabilities, and I plan to expand them even further in future releases.</p>
+
+<hr />
+
+<p>Thank you for continuing to follow the development of MHServerEmu and JARVIS. See you next year!</p>
+
+  </div><a class="u-url" href="/MHServerEmu/blog/2026/12/22/introducing-jarvis.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/MHServerEmu/"></data>
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">MHServerEmu</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">MHServerEmu</li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="https://github.com/crypto137"><svg class="svg-icon"><use xlink:href="/MHServerEmu/assets/minima-social-icons.svg#github"></use></svg> <span class="username">crypto137</span></a></li></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>A volunteer-driven research project aimed at reverse engineering the server technology developed by Gazillion Entertainment.</p>
+      </div>
+    </div>
+
+  </div>
+
+</footer>
+<script type="text/javascript" src="/MHServerEmu/assets/js/lightbox.js"></script>
+	<link rel="stylesheet" href="/MHServerEmu/assets/css/lightbox.css">
+  </body>
+
+</html>
